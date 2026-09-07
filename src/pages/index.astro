@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 <Layout>
   <h1>
     <span class="carousel" values="Hi,Hello,Hey,Welcome,Greetings">Hello</span>!
-    I'm Kaamkiya.
+    I'm <a href="https://kaamkiya.dev" class="h-card">Kaamkiya</a>.
   </h1>
   <p>
     I'm a programmer who likes chocolate and terminals. I love to learn new
@@ -20,3 +20,14 @@ import Layout from "../layouts/Layout.astro";
     </small>
   </p>
 </Layout>
+
+<style>
+  /* style the h-card to look like normal text, because I didn't like it when
+   * it looked like a link.
+   * see https://indieweb.org/h-card for info about h-cards.
+   */
+  .h-card {
+    color: var(--col-fg);
+    text-decoration: none;
+  }
+</style>
