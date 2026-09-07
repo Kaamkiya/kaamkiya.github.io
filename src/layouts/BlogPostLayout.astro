@@ -10,18 +10,25 @@ const { frontmatter } = Astro.props;
 
 <Layout title={frontmatter.title}>
   <meta name="fediverse:creator" content="@zm@mementomori.social" />
-  <h1>{frontmatter.title}</h1>
-  <p>
-    <em>
-      <DateText date={frontmatter.pubDate} />
-      {
-        frontmatter.editDate !== undefined && (
-          <span>
-            &bullet; Edited <DateText date={frontmatter.editDate} />
-          </span>
-        )
-      }
-    </em>
-  </p>
-  <slot />
+  <article class="h-entry">
+    <h1 class="p-name">{frontmatter.title}</h1>
+    <time class="dt-published" datetime={new Date(frontmatter.pubDate).toISOString()}>
+      <em>
+        <DateText date={frontmatter.pubDate} />
+        {
+          frontmatter.editDate !== undefined && (
+            <span>
+              &bullet; Edited <DateText date={frontmatter.editDate} />
+            </span>
+          )
+        }
+      </em>
+    </time>
+    <a class="u-url" aria-hidden="true" style="display:none" href={Astro.url.href}>
+      {Astro.url.href}
+    </a>
+    <div class="e-content">
+      <slot />
+    </div>
+  </article>
 </Layout>
